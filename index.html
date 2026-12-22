@@ -30,7 +30,7 @@ function drawRoom(){
   if(!T.GLTFLoader||!T.OrbitControls){hint.textContent="O leitor 3D não carregou. Atualize a página.";return}
   hint.textContent="Carregando o modelo 3D real da sala de Atendimento…";
   const loader=new T.GLTFLoader();
-  loader.load("assets/Atendimento_teste.glb",gltf=>{
+  loader.load("assets/sala01_atendimento.glb",gltf=>{
    const model=gltf.scene;
    const bounds=new T.Box3().setFromObject(model);
    const center=bounds.getCenter(new T.Vector3());
