@@ -6,6 +6,8 @@
 <main><section class="scene"><h2>Escritório virtual · cenário 3D low-poly</h2><div id="map"><canvas id="game3d"></canvas><div class="hint" id="hint">Visão geral do escritório: selecione uma sala abaixo.</div><div class="modal" id="agentmodal"><div class="modalbox"><h3 id="modaltitle">Agente</h3><p id="modaltext" class="muted"></p><button id="modalclose">Voltar à sala</button></div></div></div><div class="roomnav" id="roomnav"></div><div class="scenefoot">Visão geral do escritório ou sala individual. Clique nas salas e nos funcionários para interagir.</div></section>
 <section class="workspace"><h2 id="roomtitle">Atendimento · Restaurante da Tia Marli</h2><div class="content" id="panel"><span class="status">Sala 1 · Atendimento · 2 agentes virtuais</span><div class="agent"><div class="avatar">🧑‍💻</div><div><b>Agente de Configuração</b><br><small>Computador · Configuração do Pedido On</small></div></div><p class="muted">Organize informações e configurações do canal de pedidos. Dados não confirmados ficam marcados como pendentes.</p><div class="agent"><div class="avatar">📱</div><div><b>Agente de Operação ao Vivo</b><br><small>Celular · acompanhamento operacional</small></div></div><p class="muted">Registro demonstrativo de status, resumo e lista de pedidos. Integração real ainda não conectada.</p><textarea id="note" rows="3" style="width:100%" placeholder="Anotação ou orientação para esta empresa..."></textarea><div class="actions"><button class="primary" id="approve">Aprovar</button><button class="danger" id="adjust">Solicitar ajuste</button></div><p class="pending" id="feedback"></p><h3>Auditoria desta sessão</h3><ul class="log" id="log"></ul></div></section></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 const names={"tia-marli":"Restaurante da Tia Marli","vo-novin":"Marcenaria do Vô Novin","slot-3":"Empresa 3 (reservada)","slot-4":"Empresa 4 (reservada)"},rooms=["Direção","Financeiro","Marketing","Atendimento","Programação","Descanso","Fumódromo"];
 let tenant="tia-marli",room="Atendimento",view="overview",logs={};function renderLog(){document.querySelector("#log").innerHTML=(logs[tenant]||[]).map(x=>"<li>"+x+"</li>").join("")||"<li>Nenhuma ação registrada.</li>"}function audit(action,note){const t=new Date().toLocaleString("pt-BR");(logs[tenant]??=[]).unshift(t+" · "+names[tenant]+" · "+room+" · "+action+" · operador: usuário · "+(note||"sem observação"));renderLog();document.querySelector("#feedback").textContent="Ação registrada nesta sessão."}
@@ -13,16 +15,49 @@ const nav=document.querySelector("#roomnav");const generalBtn=document.createEle
 function setView(v){view=v;document.querySelectorAll("#roomnav button").forEach(b=>b.classList.toggle("active",v==="overview"?b.textContent==="Escritório geral":b.textContent===room));document.querySelector("#roomtitle").textContent=(v==="overview"?"Escritório geral":room)+" · "+names[tenant];document.querySelector("#hint").textContent=v==="overview"?"Visão geral completa do escritório. Clique numa aba de sala abaixo para entrar.":"Sala "+room+": toque nos funcionários. Use a aba Escritório geral para voltar.";drawScene()}
 document.querySelector("#tenant").onchange=e=>{tenant=e.target.value;document.querySelector("#feedback").textContent="";renderLog();document.querySelector("#roomtitle").textContent=(view==="overview"?"Escritório geral":room)+" · "+names[tenant]};document.querySelector("#approve").onclick=()=>audit("Aprovar",document.querySelector("#note").value);document.querySelector("#adjust").onclick=()=>{let n=document.querySelector("#note").value.trim();if(!n){document.querySelector("#feedback").textContent="Informe o motivo do ajuste antes de enviar.";return}audit("Solicitar ajuste",n)};renderLog();document.querySelector("#modalclose").onclick=()=>document.querySelector("#agentmodal").classList.remove("open");
 (function(){const canvas=document.querySelector("#game3d");if(!window.THREE){document.querySelector("#map").insertAdjacentHTML("afterbegin","<div style='padding:30px;color:#f0c875'>O motor 3D não carregou. Verifique a conexão e recarregue.</div>");return}
-const T=THREE,scene=new T.Scene();scene.background=new T.Color("#171c2b");const camera=new T.OrthographicCamera(-8,8,6,-6,.1,100);camera.position.set(0,15,0.01);camera.lookAt(0,0,0);const renderer=new T.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
+const T=THREE,scene=new T.Scene();scene.background=new T.Color("#171c2b");const camera=new T.OrthographicCamera(-8,8,6,-6,.1,100);camera.position.set(0,15,0.01);camera.lookAt(0,0,0);const renderer=new T.WebGLRenderer({canvas,antialias:true});let orbitControls=null;renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=.82;
 scene.add(new T.HemisphereLight("#e3e8ff","#51465e",.85));const light=new T.DirectionalLight("#fff0d9",1.15);light.position.set(-5,12,6);light.castShadow=true;scene.add(light);
 const mat=c=>new T.MeshStandardMaterial({color:c,roughness:.85}),floor=mat("#77788c"),wall=mat("#a9a1b5"),wood=mat("#b68c66"),dark=mat("#303346"),screen=mat("#55b9cf"),skin=mat("#e7b28c"),hair1=mat("#282333"),hair2=mat("#4a302b"),shirt1=mat("#51407a"),shirt2=mat("#3d6a8b"),pants=mat("#353b52"),paper=mat("#e9dfd0"),green=mat("#4f875d"),purple=mat("#7452ad");
 let roomObjects=[],agentObjects=[],roomHitObjects=[];
 function cube(x,y,z,sx,sy,sz,m,group=scene,meta=null){let o=new T.Mesh(new T.BoxGeometry(sx,sy,sz),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;if(meta)o.userData=meta;group.add(o);return o}
 function plant(x,z,g){cube(x,.14,z,.34,.28,.34,wood,g);for(let i=0;i<5;i++){let leaf=new T.Mesh(new T.ConeGeometry(.12,.55,4),green);leaf.position.set(x+Math.cos(i*1.25)*.14,.48,z+Math.sin(i*1.25)*.14);leaf.rotation.z=Math.cos(i*1.25)*.45;g.add(leaf)}}
 function person(x,z,hair,shirt,agent,g){let p=new T.Group();p.position.set(x,0,z);g.add(p);cube(0,.34,0,.42,.55,.38,shirt,p);cube(-.13,.08,0,.14,.2,.16,pants,p);cube(.13,.08,0,.14,.2,.16,pants,p);let head=new T.Mesh(new T.IcosahedronGeometry(.38,1),skin);head.position.set(0,.83,0);head.scale.set(1,.98,.9);head.castShadow=true;p.add(head);let top=new T.Mesh(new T.IcosahedronGeometry(.4,1),hair);top.position.set(0,1.06,-.03);top.scale.set(1,.5,1);p.add(top);for(let ex of [-.13,.13]){let eye=new T.Mesh(new T.SphereGeometry(.045,8,6),dark);eye.position.set(ex,.84,.32);p.add(eye)}let hit=cube(0,.62,0,.95,1.4,.9,mat("#ffffff"),p,{agent});hit.material.transparent=true;hit.material.opacity=0;hit.material.colorWrite=false;agentObjects.push(hit);return p}
-function clear(){while(scene.children.length>0)scene.remove(scene.children[0]);scene.add(new T.HemisphereLight("#e3e8ff","#51465e",.85));scene.add(light);roomObjects=[];agentObjects=[];roomHitObjects=[]}
+function clear(){if(orbitControls){orbitControls.dispose();orbitControls=null}while(scene.children.length>0)scene.remove(scene.children[0]);scene.add(new T.HemisphereLight("#e3e8ff","#51465e",.85));scene.add(light);roomObjects=[];agentObjects=[];roomHitObjects=[]}
 function drawOverview(){cube(0,-.15,0,13,.3,9,floor);const positions=[[-4,-2.5],[-0.1,-2.5],[3.8,-2.5],[-4,1.5],[-.1,1.5],[3.8,1.5],[0,3.4]];rooms.forEach((r,i)=>{let [x,z]=positions[i],g=new T.Group();g.position.set(x,0,z);scene.add(g);let base=cube(0,.04,0,3.4,.18,2.7,mat(i===3?"#81719b":"#626b7e"),g,{room:r});roomHitObjects.push(base);cube(0,.2,-1.25,3.4,.22,.12,wall,g);cube(-1.6,.2,0,.12,.22,2.7,wall,g);cube(1.6,.2,0,.12,.22,2.7,wall,g);cube(-.5,.48,.15,1.25,.12,.65,wood,g);cube(-.5,.7,.05,.38,.3,.05,dark,g);cube(-.5,.71,.08,.3,.22,.025,screen,g);let sign=cube(.65,.36,-.45,.85,.12,.45,purple,g);sign.userData.room=r;roomHitObjects.push(sign);plant(-1.2, .8,g);let label=new T.Mesh(new T.PlaneGeometry(1.8,.42),new T.MeshBasicMaterial({color:"#eee5ff"}));label.rotation.x=-Math.PI/2;label.position.set(0,.4,-1.05);g.add(label);});}
 function drawRoom(){
+ if(room==="Atendimento"){
+  const hint=document.querySelector("#hint");
+  if(!T.GLTFLoader||!T.OrbitControls){hint.textContent="O leitor 3D não carregou. Atualize a página.";return}
+  hint.textContent="Carregando o modelo 3D real da sala de Atendimento…";
+  const loader=new T.GLTFLoader();
+  loader.load("assets/Atendimento_teste.glb",gltf=>{
+   const model=gltf.scene;
+   const bounds=new T.Box3().setFromObject(model);
+   const center=bounds.getCenter(new T.Vector3());
+   const size=bounds.getSize(new T.Vector3());
+   model.position.sub(center);
+   scene.add(model);
+   camera.position.set(10,9,11);
+   camera.zoom=1;
+   camera.lookAt(0,0,0);
+   camera.updateProjectionMatrix();
+   orbitControls=new T.OrbitControls(camera,renderer.domElement);
+   orbitControls.target.set(0,0,0);
+   orbitControls.enableDamping=true;
+   orbitControls.dampingFactor=.075;
+   orbitControls.enablePan=true;
+   orbitControls.minZoom=.55;
+   orbitControls.maxZoom=2.8;
+   orbitControls.update();
+   hint.textContent="Atendimento 3D carregado do GLB. Arraste para girar e use pinça para aproximar.";
+  },xhr=>{
+   if(xhr.total)hint.textContent="Carregando sala 3D… "+Math.round(xhr.loaded/xhr.total*100)+"%";
+  },err=>{
+   console.error("Falha ao carregar Atendimento GLB",err);
+   hint.textContent="Não foi possível carregar o modelo GLB. Recarregue a página.";
+  });
+  return;
+ }
  const g=new T.Group();scene.add(g);
  const tile=mat("#77758a"),wall=mat("#b7b0c4"),trim=mat("#574a70"),wood=mat("#bd986c"),deskFront=mat("#8a6548"),metal=mat("#3d4054"),screenBlue=mat("#334c77"),skinA=mat("#e5b18a"),hairA=mat("#29212d"),hairB=mat("#51362c"),shirtA=mat("#272d46"),shirtB=mat("#393047");
  cube(0,-.15,0,8,.3,6.6,tile,g);
@@ -60,5 +95,5 @@ function drawRoom(){
  cube(0,2.18,-.25,1.4,.08,.5,mat("#d6c8a4"),g);
 }function drawScene(){clear();if(view==="overview"){drawOverview();camera.position.set(0,15,.01);camera.zoom=1;camera.lookAt(0,0,0)}else{drawRoom();camera.position.set(9,13,10);camera.zoom=1.12;camera.lookAt(0,.45,0)}camera.updateProjectionMatrix()}
 drawScene();const ray=new T.Raycaster(),mouse=new T.Vector2();canvas.addEventListener("pointerup",e=>{mouse.x=(e.offsetX/canvas.clientWidth)*2-1;mouse.y=-(e.offsetY/canvas.clientHeight)*2+1;ray.setFromCamera(mouse,camera);let hits=ray.intersectObjects(scene.children,true);for(let h of hits){let a=h.object.userData.agent;if(a){document.querySelector("#modaltitle").textContent=a==="config"?"Agente de Configuração":"Agente de Operação ao Vivo";document.querySelector("#modaltext").textContent=a==="config"?"Painel de configuração do Pedido On (integração futura).":"Painel de operação ao vivo, resumo e pedidos (integração futura).";document.querySelector("#agentmodal").classList.add("open");return}let r=h.object.userData.room;if(r){selectRoom(r,true);return}}});
-let downX=0,downY=0;canvas.addEventListener("pointerdown",e=>{downX=e.clientX;downY=e.clientY});canvas.addEventListener("pointermove",e=>{if(e.buttons){camera.position.x+=(e.clientX-downX)*.008;camera.position.z+=(e.clientY-downY)*.008;downX=e.clientX;downY=e.clientY;camera.lookAt(0,0,0)}});canvas.addEventListener("wheel",e=>{camera.zoom*=e.deltaY>0?.94:1.06;camera.zoom=Math.max(.65,Math.min(2.3,camera.zoom));camera.updateProjectionMatrix()},{passive:true});function resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight)}window.addEventListener("resize",resize);function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate()})();
+let downX=0,downY=0;canvas.addEventListener("pointerdown",e=>{downX=e.clientX;downY=e.clientY});canvas.addEventListener("pointermove",e=>{if(orbitControls)return;if(e.buttons){camera.position.x+=(e.clientX-downX)*.008;camera.position.z+=(e.clientY-downY)*.008;downX=e.clientX;downY=e.clientY;camera.lookAt(0,0,0)}});canvas.addEventListener("wheel",e=>{if(orbitControls)return;camera.zoom*=e.deltaY>0?.94:1.06;camera.zoom=Math.max(.65,Math.min(2.3,camera.zoom));camera.updateProjectionMatrix()},{passive:true});function resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight)}window.addEventListener("resize",resize);function animate(){requestAnimationFrame(animate);if(orbitControls)orbitControls.update();renderer.render(scene,camera)}animate()})();
 </script></body></html>
