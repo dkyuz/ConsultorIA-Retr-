@@ -24,36 +24,41 @@ function clear(){while(scene.children.length>0)scene.remove(scene.children[0]);s
 function drawOverview(){cube(0,-.15,0,13,.3,9,floor);const positions=[[-4,-2.5],[-0.1,-2.5],[3.8,-2.5],[-4,1.5],[-.1,1.5],[3.8,1.5],[0,3.4]];rooms.forEach((r,i)=>{let [x,z]=positions[i],g=new T.Group();g.position.set(x,0,z);scene.add(g);let base=cube(0,.04,0,3.4,.18,2.7,mat(i===3?"#81719b":"#626b7e"),g,{room:r});roomHitObjects.push(base);cube(0,.2,-1.25,3.4,.22,.12,wall,g);cube(-1.6,.2,0,.12,.22,2.7,wall,g);cube(1.6,.2,0,.12,.22,2.7,wall,g);cube(-.5,.48,.15,1.25,.12,.65,wood,g);cube(-.5,.7,.05,.38,.3,.05,dark,g);cube(-.5,.71,.08,.3,.22,.025,screen,g);let sign=cube(.65,.36,-.45,.85,.12,.45,purple,g);sign.userData.room=r;roomHitObjects.push(sign);plant(-1.2, .8,g);let label=new T.Mesh(new T.PlaneGeometry(1.8,.42),new T.MeshBasicMaterial({color:"#eee5ff"}));label.rotation.x=-Math.PI/2;label.position.set(0,.4,-1.05);g.add(label);});}
 function drawRoom(){
  const g=new T.Group();scene.add(g);
- const roomFloor=mat("#77788c"),roomWall=mat("#a9a1b5"),deskMat=mat("#b68c66"),chairMat=mat("#41465b");
- cube(0,-.12,0,7.2,.24,5.8,roomFloor,g);
- // paredes baixas e frente aberta para visão top-down
- cube(0,.65,-2.82,7.2,1.3,.16,roomWall,g);
- cube(-3.52,.65,0,.16,1.3,5.8,roomWall,g);
- cube(3.52,.65,0,.16,1.3,5.8,roomWall,g);
- cube(0,1.05,-2.72,2.3,.55,.035,mat("#566b91"),g);
- cube(0,1.05,-2.69,2.05,.38,.025,mat("#9bc4d0"),g);
- // uma mesa compartilhada e duas cadeiras lado a lado
- cube(0,.68,-.15,4.25,.18,1.35,deskMat,g);
- cube(-1.05,.25,1.18,.72,.45,.72,chairMat,g);
- cube(1.05,.25,1.18,.72,.45,.72,chairMat,g);
- // estação do agente de configuração: PC, monitor e teclado
- cube(-1.15,1.02,-.52,.62,.48,.08,dark,g);
- cube(-1.15,1.04,-.47,.52,.34,.025,screen,g);
- cube(-1.15,.82,.15,.52,.07,.2,mat("#303346"),g);
- cube(-1.78,.45,-.5,.22,.48,.32,dark,g);
- person(-1.05,1.12,hair1,shirt1,"config",g);
- // estação do agente ao vivo: celular à vista sobre a mesma mesa
- person(1.05,1.12,hair2,shirt2,"live",g);
- cube(1.05,.91,.22,.22,.045,.12,mat("#202b44"),g);
- cube(1.05,.95,.22,.13,.018,.075,screen,g);
- // poucos detalhes de ambientação
- cube(-2.65,.22,-1.8,.55,.42,.55,dark,g);
- cube(-2.65,.46,-1.8,.58,.08,.58,mat("#4265a5"),g);
- plant(2.7,-1.9,g);
- cube(0,.18,2.55,1.8,.36,.12,purple,g);
- const sign=new T.Mesh(new T.PlaneGeometry(1.8,.38),new T.MeshBasicMaterial({color:"#eee5ff"}));
- sign.rotation.x=-Math.PI/2;sign.position.set(0,.39,2.48);g.add(sign);
-}function drawScene(){clear();if(view==="overview"){drawOverview();camera.position.set(0,15,.01);camera.zoom=1;camera.lookAt(0,0,0)}else{drawRoom();camera.position.set(0,15,.01);camera.zoom=1.55;camera.lookAt(0,0,0)}camera.updateProjectionMatrix()}
+ const tile=mat("#77758a"),wall=mat("#b7b0c4"),trim=mat("#574a70"),wood=mat("#bd986c"),deskFront=mat("#8a6548"),metal=mat("#3d4054"),screenBlue=mat("#334c77"),skinA=mat("#e5b18a"),hairA=mat("#29212d"),hairB=mat("#51362c"),shirtA=mat("#272d46"),shirtB=mat("#393047");
+ cube(0,-.15,0,8,.3,6.6,tile,g);
+ for(let x=-3.5;x<=3.5;x+=1) cube(x,.012,0,.018,.018,6.3,mat("#8c899d"),g);
+ for(let z=-2.8;z<=2.8;z+=1) cube(0,.012,z,7.7,.018,.018,mat("#8c899d"),g);
+ // sala com três paredes e frente aberta, estilo diorama isométrico
+ cube(0,1.05,-3.22,8,2.1,.22,wall,g);cube(0,2.13,-3.22,8,.16,.3,trim,g);
+ cube(-3.9,1.05,0,.22,2.1,6.6,wall,g);cube(-3.9,2.13,0,.3,.16,6.6,trim,g);
+ cube(3.9,1.05,0,.22,2.1,6.6,wall,g);cube(3.9,2.13,0,.3,.16,6.6,trim,g);
+ // placa decorativa na parede de fundo
+ cube(0,1.45,-3.06,2.65,.75,.05,trim,g);cube(0,1.45,-3.025,2.48,.61,.035,mat("#e2dce9"),g);
+ cube(-.7,1.55,-2.99,.35,.2,.05,metal,g);cube(.7,1.55,-2.99,.35,.2,.05,metal,g);
+ // planta e arquivo no canto esquerdo
+ cube(-2.9,.55,-2.35,.62,1.05,.65,metal,g);cube(-2.9,1.1,-2.35,.66,.12,.69,mat("#282c3d"),g);plant(-3.35,-2.8,g);
+ // bebedouro no canto direito
+ cube(3.15,.55,-2.45,.58,1.1,.58,mat("#b5b8ca"),g);cube(3.15,1.2,-2.45,.42,.35,.42,mat("#4269ad"),g);cube(3.15,.32,-2.14,.34,.22,.06,screenBlue,g);
+ // balcão/mesa de atendimento compartilhada
+ cube(0,.55,.55,3.5,1.05,1.05,deskFront,g);cube(0,1.12,.55,3.72,.18,1.2,wood,g);cube(0,.65,1.09,3.4,.12,.05,mat("#d0b18b"),g);
+ // dois funcionários cabeçudinhos, juntos atrás do balcão
+ function chibi(x,z,hair,shirt,tag){
+  const p=new T.Group();p.position.set(x,0,z);g.add(p);
+  cube(0,.48,0,.5,.55,.42,shirt,p);cube(-.18,.2,.05,.16,.34,.18,shirt,p);cube(.18,.2,.05,.16,.34,.18,shirt,p);
+  const head=new T.Mesh(new T.IcosahedronGeometry(.48,1),skinA);head.position.set(0,1.05,.08);head.scale.set(1,.95,.88);head.castShadow=true;p.add(head);
+  const cap=new T.Mesh(new T.IcosahedronGeometry(.49,1),hair);cap.position.set(0,1.3,.02);cap.scale.set(1,.48,.94);cap.castShadow=true;p.add(cap);
+  cube(-.39,1.02,.16,.12,.42,.24,hair,p);cube(.39,1.02,.16,.12,.42,.24,hair,p);
+  for(const ex of [-.16,.16]){const eye=new T.Mesh(new T.SphereGeometry(.055,8,6),mat("#241f2c"));eye.position.set(ex,1.04,.48);p.add(eye)}
+  const click=cube(0,.72,0,1.02,1.45,.94,mat("#fff"),p,{agent:tag});click.material.transparent=true;click.material.opacity=0;click.material.colorWrite=false;agentObjects.push(click);
+ }
+ chibi(-.62,-.45,hairA,shirtA,"config");chibi(.62,-.45,hairB,shirtB,"live");
+ // computador à esquerda, celular e bloco de pedidos à direita
+ cube(-.72,1.48,.35,.58,.48,.08,metal,g);cube(-.72,1.5,.4,.49,.34,.025,screenBlue,g);cube(-.72,1.25,.65,.48,.06,.2,metal,g);cube(-1.3,.35,-.05,.32,.65,.4,metal,g);
+ cube(.72,1.25,.7,.2,.045,.12,metal,g);cube(.72,1.28,.7,.13,.018,.075,screenBlue,g);cube(1.35,1.23,.7,.34,.035,.25,mat("#e5dfd5"),g);
+ plant(-1.42,.72,g);cube(3.25,.28,.75,.48,.55,.48,metal,g);
+ cube(-.62,.28,1.85,.62,.45,.62,trim,g);cube(.62,.28,1.85,.62,.45,.62,trim,g);
+ cube(0,2.18,-.25,1.4,.08,.5,mat("#d6c8a4"),g);
+}function drawScene(){clear();if(view==="overview"){drawOverview();camera.position.set(0,15,.01);camera.zoom=1;camera.lookAt(0,0,0)}else{drawRoom();camera.position.set(9,13,10);camera.zoom=1.12;camera.lookAt(0,.45,0)}camera.updateProjectionMatrix()}
 drawScene();const ray=new T.Raycaster(),mouse=new T.Vector2();canvas.addEventListener("pointerup",e=>{mouse.x=(e.offsetX/canvas.clientWidth)*2-1;mouse.y=-(e.offsetY/canvas.clientHeight)*2+1;ray.setFromCamera(mouse,camera);let hits=ray.intersectObjects(scene.children,true);for(let h of hits){let a=h.object.userData.agent;if(a){document.querySelector("#modaltitle").textContent=a==="config"?"Agente de Configuração":"Agente de Operação ao Vivo";document.querySelector("#modaltext").textContent=a==="config"?"Painel de configuração do Pedido On (integração futura).":"Painel de operação ao vivo, resumo e pedidos (integração futura).";document.querySelector("#agentmodal").classList.add("open");return}let r=h.object.userData.room;if(r){selectRoom(r,true);return}}});
 let downX=0,downY=0;canvas.addEventListener("pointerdown",e=>{downX=e.clientX;downY=e.clientY});canvas.addEventListener("pointermove",e=>{if(e.buttons){camera.position.x+=(e.clientX-downX)*.008;camera.position.z+=(e.clientY-downY)*.008;downX=e.clientX;downY=e.clientY;camera.lookAt(0,0,0)}});canvas.addEventListener("wheel",e=>{camera.zoom*=e.deltaY>0?.94:1.06;camera.zoom=Math.max(.65,Math.min(2.3,camera.zoom));camera.updateProjectionMatrix()},{passive:true});function resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight)}window.addEventListener("resize",resize);function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate()})();
 </script></body></html>
