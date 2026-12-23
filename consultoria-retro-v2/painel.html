@@ -431,7 +431,7 @@ function showModel(model,room,note,stateKind,stateText){
 
 const loader=new GLTFLoader();
 /* dist/ publica models/rooms; no repo, os GLBs vivem em public/models/rooms */
-function modelUrls(file){return ['models/rooms/'+file,'public/models/rooms/'+file,'/models/rooms/'+file];}
+function modelUrls(file){return ['https://cdn.jsdelivr.net/gh/dkyuz/ConsultorIA-Retr-@dd8a047e99c270e9e85418ffe89109e740354de6/consultoria-retro-v2/public/models/rooms/'+file,'models/rooms/'+file,'public/models/rooms/'+file,'/models/rooms/'+file];}
 function loadRoom(r){
   const token=++loadToken;
   if(!renderer){setSceneState('off','3D indisponível · use a lista');return;}
