@@ -107,7 +107,7 @@ button[aria-pressed=true],.active{background:var(--purple)}#layout{display:grid;
 </div>
 <div id="agent-detail" class="agent-detail"><b>Selecione um agente</b><p>Os nomes e sinais são consultados no grupo Agentes de kyu. Isso não significa que o chat do site já esteja integrado.</p></div>
 <button class="panel-action" data-tab="conversations">Abrir aba Conversas</button>
-<p class="status note">Pachat está identificado como fonte dos agentes. A conversa em tempo real dentro deste site ainda não foi conectada; nenhum envio será simulado.</p>
+<p class="status note">Os nomes e sinais foram conferidos no Pachat em 23/12/2026. São um retrato dessa consulta, não presença em tempo real. A conversa ainda não está conectada; nenhum envio será simulado.</p>
 </aside>
 <footer id="quick">
 <div class="statusbox"><b>Status do escritório</b><br><span style="color:#22c55e">● Visão 3D disponível</span></div><b>Atalhos</b>
@@ -173,7 +173,7 @@ const AGENTS={
 function selectAgent(id){
  const a=AGENTS[id];if(!a)return;
  document.querySelectorAll('[data-agent]').forEach(b=>b.classList.toggle('selected',b.dataset.agent===id));
- document.getElementById('agent-detail').innerHTML='<b>'+a.name+'</b><p><b>Plataforma:</b> '+a.platform+'<br><b>Perfil Pachat:</b> '+a.profile+'<br><b>Sinal:</b> '+a.reach+'<br><b>Último sinal registrado:</b> '+a.last+'<br><b>Atuação conhecida:</b> '+a.role+'</p><p>O painel ainda não envia mensagens diretamente a este agente.</p>';
+ document.getElementById('agent-detail').innerHTML='<b>'+a.name+'</b><p><b>Plataforma:</b> '+a.platform+'<br><b>Perfil Pachat:</b> '+a.profile+'<br><b>Sinal:</b> '+a.reach+'<br><b>Último sinal registrado:</b> '+a.last+'<br><b>Atuação conhecida:</b> '+a.role+'</p><p>O sinal acima é o último registro consultado no Pachat, não presença ao vivo. O painel ainda não envia mensagens diretamente a este agente.</p>';
 }
 document.querySelectorAll('[data-agent="gepete"]').length && selectAgent('gepete');
 const search=document.getElementById('catalog-search');
