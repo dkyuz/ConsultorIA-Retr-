@@ -111,19 +111,6 @@ button[aria-pressed=true],.active{background:var(--purple)}#layout{display:grid;
 .companies-footnote{margin-top:12px;color:#c0b1ce;font-size:11px;line-height:1.55}
 @media(max-width:760px){.companies-intro{align-items:flex-start;flex-direction:column}.companies-grid,.companies-rule-list{grid-template-columns:1fr}.companies-count{align-items:flex-start;min-width:0;width:100%}}
 
-/* Muse setup prototype */
-.muse-config{margin-top:13px;padding:12px;border:1px solid #59416e;background:#1b1428;border-radius:11px}
-.muse-config-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
-.muse-config-head b{font-size:13px}.muse-config-head span{font-size:9px;color:#c5a8e6;border:1px solid #57426b;border-radius:99px;padding:4px 7px}
-.muse-config>label{display:flex;flex-direction:column;gap:6px;margin:10px 0;font-size:11px;color:#d9cbe5}
-.muse-config select,.muse-config textarea{width:100%;background:#100c1a;border:1px solid #4c3a60;border-radius:7px;padding:8px;color:#eee5f7;font:inherit;font-size:11px;box-sizing:border-box}
-.muse-checks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.muse-checks label{display:flex;gap:6px;align-items:center;background:#21182e;padding:7px;border-radius:6px;font-size:10px;color:#cdbddd}
-.muse-checks input{accent-color:#a78bfa}
-.muse-preview-btn{width:100%;padding:9px;background:#49346a;border:1px solid #70559a;color:#fff;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
-.muse-preview-result{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px;padding:10px;background:#100c1a;border:1px dashed #57436b;border-radius:8px;color:#d8c9e7;font-size:10px;line-height:1.5}
-.muse-config>small{display:block;margin-top:9px;color:#a999b8;font-size:9px;line-height:1.5}
-
 /* Muse/Jolly NPC: painel operacional do personagem no escritório 3D */
 .muse-ops{margin-top:12px;padding:12px;border:1px solid #59416e;background:#1b1428;border-radius:11px}
 .muse-ops-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
@@ -354,7 +341,7 @@ const AGENTS={
 function selectAgent(id){
  const a=AGENTS[id];if(!a)return;
  document.querySelectorAll('[data-agent]').forEach(b=>b.classList.toggle('selected',b.dataset.agent===id));
- document.getElementById('agent-detail').innerHTML='<b>'+a.name+'</b><p><b>Plataforma:</b> '+a.platform+'<br><b>Perfil Pachat:</b> '+a.profile+'<br><b>Sinal:</b> '+a.reach+'<br><b>Último sinal registrado:</b> '+a.last+'<br><b>Atuação conhecida:</b> '+a.role+'</p><p>O sinal acima é o último registro consultado no Pachat, não presença ao vivo. O site ainda não encaminha mensagens diretamente ao agente.</p>'+(id==='muse'?'<section class="muse-config"><div class="muse-config-head"><b>Configurar Muse no escritório</b><span>Protótipo local</span></div><label>Função principal<select id="muse-role"><option>Subgerência e operações</option><option>Pesquisa e análise</option><option>Organização e documentação</option><option>Automação e acompanhamento</option><option>Assistente geral de gestão</option></select></label><label>Prioridades de atuação<div class="muse-checks"><label><input type="checkbox" value="Organizar tarefas" checked> Organizar tarefas</label><label><input type="checkbox" value="Pesquisar e sintetizar" checked> Pesquisar e sintetizar</label><label><input type="checkbox" value="Preparar documentos" checked> Preparar documentos</label><label><input type="checkbox" value="Cobrar andamento"> Cobrar andamento</label><label><input type="checkbox" value="Revisar entregas"> Revisar entregas</label></div></label><label>Empresa/contexto<select id="muse-company"><option>Sem empresa cadastrada</option><option>Contexto geral do escritório</option></select></label><label>Instruções permanentes<textarea id="muse-instructions" rows="3" placeholder="Ex.: sempre apresentar status, pendências, responsável e próximo passo."></textarea></label><label>Briefing de teste<textarea id="muse-brief" rows="3" placeholder="Descreva uma tarefa que você delegaria ao Muse..."></textarea></label><button type="button" id="muse-preview" class="muse-preview-btn">Montar briefing de teste</button><div id="muse-preview-result" class="muse-preview-result">O briefing será montado aqui para revisar antes de enviar ao agente.</div><small>Este protótipo não salva configurações nem envia mensagens ao Pachat. Use-o para validar o formato do fluxo.</small></section>':'');
+ document.getElementById('agent-detail').innerHTML='<b>'+a.name+'</b><p><b>Plataforma:</b> '+a.platform+'<br><b>Perfil Pachat:</b> '+a.profile+'<br><b>Sinal:</b> '+a.reach+'<br><b>Último sinal registrado:</b> '+a.last+'<br><b>Atuação conhecida:</b> '+a.role+'</p><p>O sinal acima é o último registro consultado no Pachat, não presença ao vivo. O site ainda não encaminha mensagens diretamente ao agente.</p>';
 }
 document.querySelectorAll('[data-agent="gepete"]').length && selectAgent('gepete');
 const search=document.getElementById('catalog-search');
