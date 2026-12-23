@@ -123,6 +123,36 @@ button[aria-pressed=true],.active{background:var(--purple)}#layout{display:grid;
 .muse-preview-btn{width:100%;padding:9px;background:#49346a;border:1px solid #70559a;color:#fff;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
 .muse-preview-result{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:9px;padding:10px;background:#100c1a;border:1px dashed #57436b;border-radius:8px;color:#d8c9e7;font-size:10px;line-height:1.5}
 .muse-config>small{display:block;margin-top:9px;color:#a999b8;font-size:9px;line-height:1.5}
+
+/* Muse/Jolly NPC: painel operacional do personagem no escritório 3D */
+.muse-ops{margin-top:12px;padding:12px;border:1px solid #59416e;background:#1b1428;border-radius:11px}
+.muse-ops-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.muse-ops-head small,.muse-task-card>small,.muse-history>small{display:block;color:#bda4de;font-size:9px;letter-spacing:.1em;font-weight:800;margin-bottom:5px}
+.muse-ops-head b{display:block;font-size:14px}
+#muse-status{font-size:10px;color:#e3d5f3;background:#302342;border:1px solid #655083;border-radius:99px;padding:5px 8px}
+.muse-ops-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 14px}
+.muse-ops-grid>div{min-width:0;padding:9px;background:#130e20;border:1px solid #38284b;border-radius:8px}
+.muse-ops-grid small{display:block;color:#a997bb;font-size:9px;margin-bottom:5px}
+.muse-ops-grid b{display:block;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.muse-ops>label{display:block;color:#d9cbe5;font-size:11px;font-weight:650;margin:10px 0 6px}
+.muse-ops textarea,.muse-ops select{width:100%;background:#100c1a;border:1px solid #4c3a60;border-radius:8px;padding:9px;color:#eee5f7;font:inherit;font-size:11px;box-sizing:border-box}
+.muse-ops textarea{resize:vertical;min-height:68px}
+.muse-ops-actions{display:grid;grid-template-columns:1.4fr .8fr;gap:7px;margin-top:11px}
+.muse-ops-actions button{white-space:normal;min-height:38px;padding:7px;font-size:10px}
+#muse-assign{background:#49346a;border-color:#70559a}
+#muse-clear:disabled{opacity:.45;cursor:not-allowed}
+.muse-task-card{margin-top:12px;padding:11px;background:#130e20;border:1px solid #443252;border-radius:9px}
+.muse-task-card>b{display:block;font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.muse-task-card>span{display:block;margin-top:7px;color:#b9a9c8;font-size:10px;line-height:1.4}
+.muse-progress{height:5px;margin-top:10px;background:#342640;border-radius:99px;overflow:hidden}
+.muse-progress i{display:block;width:0;height:100%;background:#a78bfa;transition:width .12s linear}
+.muse-history{margin-top:13px}
+.muse-history>div{max-height:118px;overflow:auto}
+.muse-history p{margin:6px 0;padding:7px 8px;background:#140f20;border-radius:7px;color:#cdbfda;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.muse-history time{display:block;color:#a78bfa;font-size:9px;margin-bottom:3px}
+.muse-footnote{margin:12px 0 0;padding-top:9px;border-top:1px solid #392852;color:#a99ab8;font-size:9px;line-height:1.5}
+@media(max-width:560px){.muse-ops{padding:10px}.muse-ops-actions{grid-template-columns:1fr 1fr}}
+
 </style></head><body><header>
 <strong>🤖 ConsultorIA Retrô <span style="color:#b99aff">V3</span></strong>
 <div class="topnav">
@@ -331,14 +361,5 @@ const search=document.getElementById('catalog-search');
 if(search)search.addEventListener('input',()=>{const q=search.value.toLocaleLowerCase('pt-BR');document.querySelectorAll('#left .item').forEach(b=>b.hidden=!b.textContent.toLocaleLowerCase('pt-BR').includes(q))});
 
 </script>
-document.addEventListener('click',e=>{
- if(e.target&&e.target.id==='muse-preview'){
-  const role=document.getElementById('muse-role')?.value||'';
-  const company=document.getElementById('muse-company')?.value||'';
-  const priorities=[...document.querySelectorAll('.muse-checks input:checked')].map(x=>x.value);
-  const instructions=document.getElementById('muse-instructions')?.value.trim()||'(nenhuma instrução permanente definida)';
-  const brief=document.getElementById('muse-brief')?.value.trim()||'(escreva uma tarefa no briefing para testar)';
-  document.getElementById('muse-preview-result').textContent='BRIEFING PARA MUSE\\nFunção: '+role+'\\nContexto: '+company+'\\nPrioridades: '+(priorities.join(', ')||'nenhuma selecionada')+'\\nInstruções: '+instructions+'\\nTarefa solicitada: '+brief+'\\n\\nSTATUS: rascunho local. Ainda não enviado ao Pachat.';
- }
-});
+<script src="muse-npc.js"></script>
 </body></html>
