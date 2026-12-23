@@ -86,6 +86,30 @@ button[aria-pressed=true],.active{background:var(--purple)}#layout{display:grid;
 .today-empty small{display:block;color:#9f91ae;font-size:10px;margin-top:6px}
 .today-footnote{display:flex;gap:9px;align-items:flex-start;padding:12px 3px 4px;color:#a99ab8;font-size:11px;line-height:1.5}
 @media(max-width:760px){.today-top,.today-attention-grid,.today-lower-grid{grid-template-columns:1fr}.today-movements{grid-column:auto}.today-section-head{align-items:flex-start;flex-direction:column;gap:5px}.today-company h3{font-size:16px}}
+
+/* Aba Empresas · cadastro e isolamento V3 */
+.companies-page{max-width:1080px;margin:0 auto;color:#eee8f2}
+.companies-intro{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:7px 3px 16px}
+.companies-intro h2{margin:7px 0;font-size:25px}
+.companies-intro p{max-width:670px;margin:0;color:#c5b5d3;font-size:13px;line-height:1.55}
+.companies-count{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:125px;padding:13px;border:1px solid #49345f;background:#21172f;border-radius:12px}
+.companies-count b{font-size:22px;color:#d3b9ff}.companies-count span{font-size:10px;color:#ad9bbf;margin-top:4px}
+.companies-notice{display:flex;gap:10px;align-items:flex-start;padding:13px;border:1px solid #443653;background:#1a1424;border-radius:11px;margin-bottom:14px}
+.companies-notice b{font-size:12px}.companies-notice p{font-size:11px;color:#b9a9c8;line-height:1.5;margin:4px 0 0}
+.companies-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.company-card{border:1px solid #3c2c50;background:#1b1428;border-radius:13px;padding:15px;min-height:190px}
+.company-card-top{display:flex;justify-content:space-between;align-items:center}
+.company-number{font-size:11px;color:#bba4d5;font-weight:800;letter-spacing:.08em}
+.company-state{font-size:10px;color:#a99ab8;padding:4px 8px;border:1px solid #4a3c56;border-radius:99px}
+.company-avatar{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin-top:14px;border-radius:10px;background:#2b2039;color:#cdb1ff;font-size:22px}
+.company-card h3{font-size:14px;margin:10px 0 5px}.company-card p{font-size:11px;color:#b9a9c8;line-height:1.5;margin:0 0 12px}
+.company-action-disabled{display:inline-block;font-size:10px;color:#9d8eaa;background:#17111f;border:1px dashed #4a3c56;padding:6px 9px;border-radius:7px}
+.companies-rules{margin-top:14px;border:1px solid #3c2c50;background:#1b1428;border-radius:13px;padding:15px}
+.companies-rules h3{font-size:15px;margin:0 0 12px}.companies-rule-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.companies-rule-list>div{padding:11px;background:#171122;border-radius:9px;display:flex;flex-direction:column;gap:4px}
+.companies-rule-list b{font-size:11px}.companies-rule-list span{font-size:11px;color:#b9a9c8;line-height:1.45}
+.companies-footnote{margin-top:12px;color:#9f91ae;font-size:10px;line-height:1.5}
+@media(max-width:760px){.companies-intro{align-items:flex-start;flex-direction:column}.companies-grid,.companies-rule-list{grid-template-columns:1fr}.companies-count{align-items:flex-start;min-width:0;width:100%}}
 </style></head><body><header>
 <strong>🤖 ConsultorIA Retrô <span style="color:#b99aff">V3</span></strong>
 <div class="topnav">
@@ -220,7 +244,22 @@ const TAB_INFO={
   </div>
   <div class="today-footnote"><span class="today-dot muted"></span><span>Regra de integridade: “sem fonte” não significa zero. Trocar de empresa deverá trocar todo o contexto e impedir mistura de dados.</span></div>
 </section>`},
- companies:{title:"Empresas",description:"Área para cadastrar, selecionar e alternar entre até quatro empresas, mantendo os dados isolados.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Empresas</h3><p>Vamos confirmar os campos de cada empresa, a forma de alternar e as permissões antes de implementar.</p></div>'},
+ companies:{title:"Empresas",description:"Cadastro e gestão do contexto empresarial. Até quatro empresas, com separação rigorosa de dados.",html:`
+<section class="companies-page">
+  <header class="companies-intro">
+    <div><span class="today-overline">GESTÃO DE CONTEXTOS</span><h2>Empresas</h2><p>Organize até quatro empresas neste escritório. Cada uma terá tarefas, arquivos, conversas, histórico e memória separados.</p></div>
+    <div class="companies-count"><b>0 / 4</b><span>cadastros confirmados</span></div>
+  </header>
+  <div class="companies-notice"><span class="today-dot muted"></span><div><b>Cadastro ainda não conectado</b><p>Esta tela define a estrutura visual. Nenhuma empresa foi gravada em banco ou migrada automaticamente de versões anteriores.</p></div></div>
+  <div class="companies-grid">
+    <article class="company-card company-empty"><div class="company-card-top"><span class="company-number">01</span><span class="company-state">Livre</span></div><div class="company-avatar">＋</div><h3>Adicionar empresa</h3><p>Cadastre nome, ramo, identidade visual e dados de contato para criar um contexto de trabalho.</p><span class="company-action-disabled">Cadastro pendente de implementação</span></article>
+    <article class="company-card company-empty"><div class="company-card-top"><span class="company-number">02</span><span class="company-state">Livre</span></div><div class="company-avatar">＋</div><h3>Adicionar empresa</h3><p>Um segundo espaço de trabalho, com arquivos e atividades isolados do primeiro.</p><span class="company-action-disabled">Cadastro pendente de implementação</span></article>
+    <article class="company-card company-empty"><div class="company-card-top"><span class="company-number">03</span><span class="company-state">Livre</span></div><div class="company-avatar">＋</div><h3>Adicionar empresa</h3><p>Contexto independente, sem compartilhar automaticamente dados de outras empresas.</p><span class="company-action-disabled">Cadastro pendente de implementação</span></article>
+    <article class="company-card company-empty"><div class="company-card-top"><span class="company-number">04</span><span class="company-state">Livre</span></div><div class="company-avatar">＋</div><h3>Adicionar empresa</h3><p>Último espaço disponível no limite atual do hub.</p><span class="company-action-disabled">Cadastro pendente de implementação</span></article>
+  </div>
+  <section class="companies-rules"><h3>Regras de isolamento</h3><div class="companies-rule-list"><div><b>Arquivos</b><span>Somente os da empresa selecionada.</span></div><div><b>Tarefas e agentes</b><span>Vínculos explícitos por empresa, sem atribuição automática.</span></div><div><b>Conversas e memória</b><span>Contexto separado; nenhum histórico compartilhado por padrão.</span></div><div><b>Troca de empresa</b><span>Atualiza a interface inteira e limpa o contexto anterior.</span></div></div></section>
+  <div class="companies-footnote">O nome “Restaurante da Tia Marli” apareceu na interface antiga, mas não foi migrado nem cadastrado como empresa oficial na V3. A inclusão depende de confirmação e persistência real.</div>
+</section>`},
  tasks:{title:"Tarefas",description:"Área de acompanhamento das tarefas e responsabilidades de cada empresa e agente.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Tarefas</h3><p>Vamos definir colunas, filtros, estados, responsáveis e aprovações antes de implementar.</p></div>'},
  files:{title:"Arquivos",description:"Catálogo de arquivos por empresa, com links para a fonte oficial no Drive.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Arquivos</h3><p>Vamos definir categorias, visualização, busca e regras de acesso. O Drive continua sendo a fonte oficial.</p></div>'},
  history:{title:"Histórico",description:"Registro cronológico de tarefas, decisões, alterações e ações dos agentes.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Histórico</h3><p>Vamos definir filtros, eventos registrados e nível de detalhe.</p></div>'},
