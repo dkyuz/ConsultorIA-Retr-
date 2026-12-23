@@ -48,6 +48,44 @@ button[aria-pressed=true],.active{background:var(--purple)}#layout{display:grid;
 @media(max-width:900px){.topnav{display:none!important}#workspace-view{padding:14px}}
 @media(max-width:560px){.placeholder-grid{grid-template-columns:1fr}.workspace-heading{align-items:flex-start;flex-direction:column}.workspace-heading h2{font-size:20px}#workspace-view{padding:12px}}
 
+
+/* Aba Hoje · triagem operacional V3 */
+.today-page{max-width:1080px;margin:0 auto;color:#eee8f2}
+.today-top{display:grid;grid-template-columns:1.25fr .9fr;gap:12px}
+.today-company,.today-source-summary,.today-state-card,.today-section{background:rgba(27,20,40,.9);border:1px solid #392852;border-radius:13px}
+.today-company,.today-source-summary{padding:16px}
+.today-overline{font-size:10px;letter-spacing:.13em;color:#bda4de;font-weight:800}
+.today-company-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.today-company h3{font-size:19px;margin:0}
+.today-company p,.today-source-summary p{font-size:12px;color:#cbbdd8;line-height:1.5;margin:9px 0 0}
+.today-tag{font-size:10px;padding:5px 8px;border:1px solid #705b8b;background:#2a2038;color:#dfd2ed;border-radius:99px}
+.today-source-title{display:flex;align-items:center;gap:8px;margin-top:9px;font-weight:700}
+.today-source-summary small{display:block;color:#a998bb;margin-top:8px;font-size:11px}
+.today-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9f86d6;flex:none}
+.today-dot.muted{background:#9a8da8}
+.today-section{padding:15px;margin-top:13px}
+.today-section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.today-section-head>div{display:flex;align-items:center;gap:9px}
+.today-step{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:8px;background:#302244;color:#cdb4ff;font-size:11px;font-weight:800}
+.today-section-head h3{margin:0;font-size:16px}
+.today-subtitle{font-size:10px;color:#aa98bd}
+.today-attention-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.today-state-card{padding:12px;background:#171122}
+.today-card-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.today-icon{display:inline-flex;width:27px;height:27px;align-items:center;justify-content:center;border-radius:8px;background:#2b2139;color:#d5c2f4;font-weight:800}
+.today-state{font-size:10px;color:#baa9cc}
+.today-state-card h4{margin:11px 0 5px;font-size:13px}
+.today-state-card p,.today-empty p{margin:0;color:#bfb0ce;font-size:12px;line-height:1.5}
+.today-lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.today-lower-grid .today-section{margin-top:12px}
+.today-movements{grid-column:1/-1}
+.today-empty{display:flex;gap:11px;align-items:flex-start;border:1px dashed #4b3b60;border-radius:10px;padding:13px;background:rgba(16,12,26,.55)}
+.today-empty-icon{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:9px;background:#282039;color:#c5abf2;flex:none}
+.today-empty b{font-size:12px}
+.today-empty p{margin-top:4px}
+.today-empty small{display:block;color:#9f91ae;font-size:10px;margin-top:6px}
+.today-footnote{display:flex;gap:9px;align-items:flex-start;padding:12px 3px 4px;color:#a99ab8;font-size:11px;line-height:1.5}
+@media(max-width:760px){.today-top,.today-attention-grid,.today-lower-grid{grid-template-columns:1fr}.today-movements{grid-column:auto}.today-section-head{align-items:flex-start;flex-direction:column;gap:5px}.today-company h3{font-size:16px}}
 </style></head><body><header>
 <strong>🤖 ConsultorIA Retrô <span style="color:#b99aff">V3</span></strong>
 <div class="topnav">
@@ -120,7 +158,68 @@ const D=[["01","Atendimento",-12,9,"sala01_atendimento.glb"],["02","Direção",-
 
 /* Navegação de abas internas: cada área abre dentro do mesmo escritório. */
 const TAB_INFO={
- today:{title:"Hoje",description:"Painel diário para enxergar o que exige atenção agora, sem misturar empresas.",html:'<div class="proposal-card"><div class="proposal-label">Proposta para confirmar · etapa 1</div><h3>O que aparece ao entrar em Hoje</h3><ul><li>Resumo da empresa atualmente selecionada.</li><li>Tarefas em andamento, atrasadas e aguardando aprovação.</li><li>Agentes com sinal recente no Pachat e agentes afastados, sem inventar atividade.</li><li>Últimas movimentações e decisões importantes.</li><li>Atalhos para retomar a última tarefa ou abrir o Escritório 3D.</li></ul><p><b>Regra:</b> só mostrar contagens e atividades quando houver fonte de dados real. Sem números de demonstração.</p></div>'},
+ today:{title:"Hoje",description:"Triagem operacional da empresa ativa: o que exige sua atenção, o que está andando e o que mudou.",html:`
+<section class="today-page">
+  <div class="today-top">
+    <div class="today-company">
+      <div class="today-overline">CONTEXTO ATIVO</div>
+      <div class="today-company-line"><h3>Empresa ainda não configurada na V3</h3><span class="today-tag">Contexto pendente</span></div>
+      <p>A interface anterior mostrava “Restaurante da Tia Marli” como seleção. Essa referência ainda não foi migrada como cadastro confirmado para a V3.</p>
+    </div>
+    <div class="today-source-summary">
+      <div class="today-overline">ESTADO DOS DADOS</div>
+      <div class="today-source-title"><span class="today-dot muted"></span> Modo de visualização</div>
+      <p>Sem sincronização operacional conectada. Nenhuma contagem ou atividade é presumida.</p>
+      <small>Última atualização de dados: indisponível</small>
+    </div>
+  </div>
+
+  <section class="today-section">
+    <div class="today-section-head"><div><span class="today-step">01</span><h3>Precisa de você</h3></div><span class="today-subtitle">Prioridade da triagem</span></div>
+    <div class="today-attention-grid">
+      <article class="today-state-card">
+        <div class="today-card-head"><span class="today-icon">✓</span><span class="today-state">Fonte não conectada</span></div>
+        <h4>Aprovações pendentes</h4>
+        <p>Não é possível confirmar se existem aprovações aguardando sua decisão.</p>
+      </article>
+      <article class="today-state-card">
+        <div class="today-card-head"><span class="today-icon">!</span><span class="today-state">Fonte não conectada</span></div>
+        <h4>Bloqueios</h4>
+        <p>Não há uma fonte operacional conectada para identificar bloqueios que dependam de você.</p>
+      </article>
+      <article class="today-state-card">
+        <div class="today-card-head"><span class="today-icon">◷</span><span class="today-state">Fonte não conectada</span></div>
+        <h4>Prazos e atrasos</h4>
+        <p>Os prazos ainda não podem ser consultados. A V3 não exibirá alertas ou números estimados.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="today-lower-grid">
+    <section class="today-section">
+      <div class="today-section-head"><div><span class="today-step">02</span><h3>Em andamento</h3></div><span class="today-subtitle">Máximo de 5 itens</span></div>
+      <div class="today-empty">
+        <span class="today-empty-icon">▤</span>
+        <div><b>Fonte de tarefas não conectada</b><p>Quando houver tarefas registradas, aparecerão aqui com responsável, última atividade confirmada e origem. Sem progresso decorativo.</p></div>
+      </div>
+    </section>
+    <section class="today-section">
+      <div class="today-section-head"><div><span class="today-step">03</span><h3>Agentes vinculados</h3></div><span class="today-subtitle">Último sinal conhecido</span></div>
+      <div class="today-empty">
+        <span class="today-empty-icon">◎</span>
+        <div><b>Nenhum vínculo confirmado</b><p>A equipe real está no diretório Pachat, mas ainda não há tarefas ou vínculos confirmados com uma empresa ativa.</p><small>Snapshot não equivale a presença em tempo real.</small></div>
+      </div>
+    </section>
+    <section class="today-section today-movements">
+      <div class="today-section-head"><div><span class="today-step">04</span><h3>Últimas movimentações</h3></div><span class="today-subtitle">Registro oficial</span></div>
+      <div class="today-empty">
+        <span class="today-empty-icon">↻</span>
+        <div><b>Histórico não conectado</b><p>Decisões, entregas, bloqueios e arquivos só aparecerão quando houver registro com data e fonte verificável. Pendências de decisão ficam em “Precisa de você”.</p></div>
+      </div>
+    </section>
+  </div>
+  <div class="today-footnote"><span class="today-dot muted"></span><span>Regra de integridade: “sem fonte” não significa zero. Trocar de empresa deverá trocar todo o contexto e impedir mistura de dados.</span></div>
+</section>`},
  companies:{title:"Empresas",description:"Área para cadastrar, selecionar e alternar entre até quatro empresas, mantendo os dados isolados.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Empresas</h3><p>Vamos confirmar os campos de cada empresa, a forma de alternar e as permissões antes de implementar.</p></div>'},
  tasks:{title:"Tarefas",description:"Área de acompanhamento das tarefas e responsabilidades de cada empresa e agente.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Tarefas</h3><p>Vamos definir colunas, filtros, estados, responsáveis e aprovações antes de implementar.</p></div>'},
  files:{title:"Arquivos",description:"Catálogo de arquivos por empresa, com links para a fonte oficial no Drive.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Arquivos</h3><p>Vamos definir categorias, visualização, busca e regras de acesso. O Drive continua sendo a fonte oficial.</p></div>'},
