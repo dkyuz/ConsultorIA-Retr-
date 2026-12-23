@@ -58,6 +58,34 @@ function drawRoom(){
   });
   return;
  }
+ if(room==="Fumódromo"){
+  const g=new T.Group();scene.add(g);
+  const floorM=mat("#5f6077"), wallM=mat("#9d96ad"), trimM=mat("#5c4b75"), woodM=mat("#9b6d4f"), metalM=mat("#34394d"), neonM=mat("#d78cff"), glassM=mat("#4c6b76"), greenM=mat("#4e805c");
+  cube(0,-.15,0,8,.3,6.6,floorM,g);
+  for(let x=-3.5;x<=3.5;x+=1) cube(x,.012,0,.018,.018,6.3,mat("#77788e"),g);
+  for(let z=-2.8;z<=2.8;z+=1) cube(0,.012,z,7.7,.018,.018,mat("#77788e"),g);
+  // Fumódromo semiaberto: paredes baixas, cobertura e faixa de luz neon
+  cube(0,.72,-3.22,8,1.45,.22,wallM,g);cube(0,1.5,-3.04,8,.12,.22,trimM,g);
+  cube(-3.9,.72,0,.22,1.45,6.6,wallM,g);cube(3.9,.72,0,.22,1.45,6.6,wallM,g);
+  cube(0,2.28,-.1,7.7,.14,6.1,trimM,g);
+  cube(0,2.18,-3.03,3.25,.08,.09,neonM,g);
+  // placa do ambiente
+  cube(0,1.33,-3.03,2.85,.78,.05,trimM,g);cube(0,1.33,-2.99,2.55,.54,.04,mat("#e7dff0"),g);
+  cube(-.84,1.4,-2.95,.22,.18,.06,neonM,g);cube(-.42,1.4,-2.95,.22,.18,.06,neonM,g);cube(.42,1.4,-2.95,.22,.18,.06,neonM,g);cube(.84,1.4,-2.95,.22,.18,.06,neonM,g);
+  // bancos laterais e mesas de apoio
+  for(const x of [-2.55,2.55]){cube(x,.42,.55,1.55,.35,.62,woodM,g);cube(x,.2,.55,1.35,.4,.48,metalM,g);cube(x,.42,1.55,1.55,.35,.62,woodM,g);cube(x,.2,1.55,1.35,.4,.48,metalM,g)}
+  for(const x of [-2.55,2.55]){cube(x,.67,.55,.5,.08,.5,metalM,g);cube(x,.74,.55,.22,.06,.22,glassM,g);cube(x,.67,1.55,.5,.08,.5,metalM,g);cube(x,.74,1.55,.22,.06,.22,glassM,g)}
+  // jardineiras, ventilação e pontos de fumaça decorativos
+  cube(-3.25,.38,-1.95,.8,.45,.5,metalM,g);cube(3.25,.38,-1.95,.8,.45,.5,metalM,g);
+  for(const x of [-3.25,3.25]){plant(x,-2.05,g);cube(x,1.15,-2.98,.9,.48,.08,metalM,g)}
+  for(const x of [-1.15,1.15]){let puff=new T.Mesh(new T.SphereGeometry(.22,10,8),new T.MeshStandardMaterial({color:"#c9c4d9",transparent:true,opacity:.36}));puff.position.set(x,1.65,.42);g.add(puff);let stem=new T.Mesh(new T.CylinderGeometry(.035,.06,.5,8),new T.MeshStandardMaterial({color:"#b6afc7",transparent:true,opacity:.42}));stem.position.set(x,1.32,.42);g.add(stem)}
+  // dois agentes presentes na sala e pontos de interação
+  const skin=mat("#e5b18a"),hair1=mat("#29212d"),hair2=mat("#51362c"),shirt1=mat("#272d46"),shirt2=mat("#393047");
+  person(-1.05,-.62,hair1,shirt1,"config",g);person(1.05,-.62,hair2,shirt2,"live",g);
+  cube(-1.05,.42,-.05,.7,.08,.42,woodM,g);cube(1.05,.42,-.05,.7,.08,.42,woodM,g);
+  document.querySelector("#hint").textContent="Fumódromo: ambiente semiaberto. Toque nos agentes para ver os painéis.";
+  return;
+ }
  const g=new T.Group();scene.add(g);
  const tile=mat("#77758a"),wall=mat("#b7b0c4"),trim=mat("#574a70"),wood=mat("#bd986c"),deskFront=mat("#8a6548"),metal=mat("#3d4054"),screenBlue=mat("#334c77"),skinA=mat("#e5b18a"),hairA=mat("#29212d"),hairB=mat("#51362c"),shirtA=mat("#272d46"),shirtB=mat("#393047");
  cube(0,-.15,0,8,.3,6.6,tile,g);
