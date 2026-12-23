@@ -1,0 +1,8 @@
+{
+  "name": "consultoria-retro-v2",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html dist/index.html && mkdir -p dist/models && cp -R public/models/rooms dist/models/rooms"
+  }
+}
