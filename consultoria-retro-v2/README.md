@@ -2,7 +2,7 @@
 
 Workspace independente da V1 para a nova experiência do hub pessoal de agentes.
 
-> Estado: especificação e fundação documental. A aplicação ainda não foi gerada pelo Replit; a criação foi bloqueada pela integração por exigir assinatura ativa.
+> Estado: aplicação estática funcional em `index.html` (HTML/CSS/JS vanilla + Three.js via CDN), com os seis GLBs em `public/models/rooms/` (Sala 06 Descanso ainda sem GLB entregue). Revisão mobile-first de 2026-12-23: HUD escuro roxo, lista de salas equivalente ao 3D, navegação inferior no celular e correção de bounds/câmera dos GLBs (base assentada no piso y=0, frustum ortográfico por tamanho real + aspect). Nenhum asset 3D foi aprovado por esta revisão — validação visual é do proprietário.
 
 ## Produto
 Hub privado de operação pessoal para até quatro empresas com isolamento rigoroso de dados e contexto. O proprietário é o único usuário do app. Não é SaaS e não possui portal de clientes.
@@ -32,7 +32,15 @@ Cada sala terá Conversa, Tarefas, Arquivos e Memória.
 Não copiar nem substituir os arquivos de origem do Drive. Criar cópias de trabalho versionadas e manter o vínculo com a origem.
 
 ## Execução
-A implementação deverá ser iniciada no Replit quando a conta permitir criar Apps. Stack sugerida: React + TypeScript + Vite + React Three Fiber/Three.js. Consulte `docs/PRODUCT_BRIEF.md`, `docs/ARCHITECTURE.md`, `docs/ASSET_MANIFEST.md` e `docs/INTEGRATIONS.md`.
+Build estático (gera `dist/index.html` + `dist/models/rooms/`):
+
+```bash
+npm run build
+python3 -m http.server 8791 --directory dist
+# abrir http://127.0.0.1:8791/
+```
+
+O loader tenta `models/rooms/<arquivo>` (build publicado) e cai para `public/models/rooms/<arquivo>` ao servir a pasta do repo. Consulte `docs/PRODUCT_BRIEF.md`, `docs/ARCHITECTURE.md`, `docs/ASSET_MANIFEST.md` e `docs/INTEGRATIONS.md`.
 
 ## Proteção da V1
 Esta V2 está isolada na branch `consultoria-retro-v2` e na pasta `consultoria-retro-v2/`. Não alterar a branch `main` nem os arquivos existentes da V1.
