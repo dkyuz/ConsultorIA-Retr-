@@ -209,31 +209,39 @@ button[aria-pressed=true],.active{background:var(--purple)}#layout{display:grid;
 </div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script>
 window.createImageBitmap=undefined;
 const D=[["01","Atendimento",-12,9,"sala01_atendimento.glb"],["02","Direção",-12,0,"sala02_direcao.glb"],["03","Financeiro",-12,-9,"sala03_financeiro.glb"],["04","Marketing",0,-9,"sala04_marketing.glb"],["05","Programação",12,-9,"sala05_programacao.glb"],["06","Descanso",12,0,"sala06_descanso.glb"],["07","Fumódromo",12,9,"sala07_fumodromo.glb"]],el=document.getElementById('c'),S=new THREE.Scene(),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.outputEncoding=THREE.sRGBEncoding;R.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(R.domElement);const cam=new THREE.PerspectiveCamera(30,1,.5,500);S.add(new THREE.HemisphereLight(0xffffff,0x8a7aa8,.85));const sun=new THREE.DirectionalLight(0xfff0f8,.5);sun.position.set(-4,11,6);S.add(sun);const floor=new THREE.Mesh(new THREE.BoxGeometry(36,.2,27),new THREE.MeshStandardMaterial({color:0x060410}));floor.position.y=-.45;S.add(floor);
-/* Escritório corporativo: piso de circulação, recepção, sinalização e detalhes arquitetônicos */
+/* Escritório integrado: planta em árvore, com um núcleo e ramificações de circulação internas.
+   As salas são módulos de departamento dentro do mesmo piso, não edifícios separados. */
 const office=new THREE.Group();office.name='OfficeArchitecture';S.add(office);
 const mat=(c,r=.85)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const concrete=mat(0x252535),hall=mat(0x51465f),edge=mat(0x81758f),glass= new THREE.MeshStandardMaterial({color:0x6ca6b8,roughness:.25,metalness:.12,transparent:true,opacity:.34}),wood=mat(0x6b4c39),green=mat(0x315c45),gold=mat(0xc4a46a);
+const pathMat=mat(0x29243a),edge=mat(0x514366),glass=new THREE.MeshStandardMaterial({color:0x8cc7d5,roughness:.3,metalness:.08,transparent:true,opacity:.22}),wood=mat(0x6b4c39),green=mat(0x315c45),gold=mat(0xc4a46a),floorMat=mat(0x171522);
 function block(name,x,y,z,sx,sy,sz,ma){const o=new THREE.Mesh(new THREE.BoxGeometry(sx,sy,sz),ma);o.name=name;o.position.set(x,y,z);office.add(o);return o;}
-// Corredores em cruz conectam as sete áreas como um escritório integrado.
-block('Corredor central',0,-.31,0,32,.08,3.2,hall);block('Corredor longitudinal',0,-.31,0,3.2,.08,24,hall);
-// Linhas de orientação embutidas no piso.
-for(let z=-10;z<=10;z+=2)block('Faixa de orientação',0,-.255,z,.12,.025,.7,gold);
-for(let x=-14;x<=14;x+=2)block('Faixa de orientação',x,-.255,0,.7,.025,.12,gold);
-// Recepção / lobby no centro do percurso.
-block('Balcão de recepção',-1.8,.18,1.9,2.5,.55,.72,wood);block('Painel da recepção',-1.8,.75,2.25,2.2,.65,.08,edge);
-block('Logo no balcão',-1.8,.78,2.31,.55,.12,.035,gold);
-// Divisórias leves, janelas e pequenos pontos de convivência nas alas.
-[-15,15].forEach(x=>{block('Parede externa',x,1.2,0,.22,2.4,24,concrete);for(let z=-8;z<=8;z+=8)block('Janela panorâmica',x+(x<0?.13:-.13),1.35,z,.05,1.15,3.2,glass);});
-[-11,11].forEach(z=>block('Parede externa',0,1.2,z,30,.22,.22,concrete));
-// Pilares, luminárias e vasos para dar escala e leitura de ambiente de trabalho.
-[[-8,0],[8,0],[0,-8],[0,8]].forEach(([x,z])=>{block('Pilar estrutural',x,1,z,.32,2,.32,edge);block('Luminária de teto',x,2.15,z,1.35,.08,1.35,gold);});
-function plant(x,z){block('Vaso de planta',x,.05,z,.55,.35,.55,wood);const p=new THREE.Mesh(new THREE.SphereGeometry(.5,12,10),green);p.scale.set(.62,1.25,.62);p.position.set(x,.62,z);office.add(p);}
-plant(-2.9,-1.9);plant(2.9,1.9);plant(-14,10);plant(14,-10);
-// Placas discretas sobre os acessos de cada departamento.
+// Uma base contínua de escritório: nada de muros externos ou fachadas de casinhas.
+block('Piso único do escritório',0,-.34,0,34,.08,26,floorMat);
+// Um corredor-tronco estreito e ramificações curtas, como uma árvore de setores.
+block('Eixo principal de circulação',0,-.285,0,1.65,.035,21,pathMat);
+[9,0,-9].forEach(z=>[-12,12].forEach(x=>{
+  block('Ramificação para departamento',x/2,-.285,z,Math.abs(x),.035,1.35,pathMat);
+  block('Marcação sutil da ramificação',x/2,-.26,z,.045,.018,1.05,gold);
+}));
+// Nó central / recepção compartilhada, sem cruzamento de ruas largas.
+const hub=new THREE.Mesh(new THREE.CylinderGeometry(2.5,2.5,.07,32),edge);hub.position.set(0,-.27,0);office.add(hub);
+block('Balcão de recepção',-1.05,.08,1.15,1.8,.42,.58,wood);
+block('Painel discreto da recepção',-1.05,.36,1.48,1.55,.38,.06,edge);
+block('Identidade da recepção',-1.05,.4,1.52,.36,.08,.025,gold);
+// Divisórias baixas e transparentes marcam os setores sem formar fachadas fechadas.
+[[-6,4],[-6,-4],[6,4],[6,-4],[0,-13],[0,13]].forEach(([x,z])=>{
+  block('Divisória baixa de escritório',x,.42,z,5.2,.85,.09,glass);
+});
+// Iluminação interna leve e vegetação apenas nos espaços comuns.
+[[-3,0],[3,0],[0,-6],[0,6]].forEach(([x,z])=>{
+  block('Coluna interna',x,.65,z,.18,1.3,.18,edge);
+  block('Luminária suspensa',x,1.55,z,.85,.06,.55,gold);
+});
+function plant(x,z){block('Vaso de planta',x,.02,z,.48,.28,.48,wood);const p=new THREE.Mesh(new THREE.SphereGeometry(.42,12,10),green);p.scale.set(.65,1.1,.65);p.position.set(x,.5,z);office.add(p);}
+plant(-2.7,2.6);plant(2.8,-2.6);plant(1.9,2.9);
+// Placas compactas junto aos acessos, dentro do espaço de trabalho.
 const roomSigns=[['ATENDIMENTO',-12,9],['DIREÇÃO',-12,0],['FINANCEIRO',-12,-9],['MARKETING',0,-9],['TECNOLOGIA',12,-9],['DESCANSO',12,0],['CONVIVÊNCIA',12,9]];
-roomSigns.forEach(([label,x,z])=>{const sign=block('Placa de setor '+label,x,2.25,z,3.3,.42,.12,edge);sign.material=mat(0x30263d);});
-// Mini mesas de apoio em cada setor, sem cobrir os modelos 3D originais.
-[[-12,9],[-12,0],[-12,-9],[0,-9],[12,-9],[12,0],[12,9]].forEach(([x,z],i)=>{block('Mesa de apoio '+(i+1),x+(x<0?1.8:-1.8),.08,z,1.45,.16,.8,wood);block('Monitor de apoio '+(i+1),x+(x<0?1.8:-1.8),.58,z-.12,.72,.72,.08,concrete);});
+roomSigns.forEach(([label,x,z])=>{const sign=block('Placa de setor '+label,x,1.45,z,2.5,.24,.07,edge);sign.material=mat(0x30263d);});
 let sel=-1,done=0,moved=0,pointerStart=null,lastW=0,lastH=0;const rooms=[],pts=new Map();const controls=new THREE.OrbitControls(cam,R.domElement);controls.enableDamping=true;controls.dampingFactor=.075;controls.enablePan=true;controls.screenSpacePanning=true;controls.rotateSpeed=.68;controls.panSpeed=.85;controls.zoomSpeed=1;controls.minDistance=14;controls.maxDistance=150;controls.minPolarAngle=.07;controls.maxPolarAngle=1.52;controls.target.set(0,0,0);cam.position.set(0,60,62);controls.update();function draw(){if(document.getElementById('center').classList.contains('show-workspace'))return;const w=Math.max(1,el.clientWidth),h=Math.max(1,el.clientHeight);if(w!==lastW||h!==lastH){cam.aspect=w/h;cam.updateProjectionMatrix();R.setSize(w,h);lastW=w;lastH=h}controls.update();R.render(S,cam)}function focus(i){sel=i;const aspect=Math.max(.5,el.clientWidth/Math.max(1,el.clientHeight));const target=new THREE.Vector3(i<0?0:D[i][2],0,i<0?0:D[i][3]);let direction=cam.position.clone().sub(controls.target);if(direction.lengthSq()<.001)direction.set(0,.7,.7);direction.normalize().multiplyScalar(i<0?Math.max(68,78/aspect):Math.max(24,33/aspect));controls.target.copy(target);cam.position.copy(target).add(direction);controls.update();rooms.forEach((r,j)=>r&&(r.visible=i<0||i===j));floor.visible=i<0;[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i+1)));draw()}const nav=document.getElementById('n');['Visão geral',...D.map(d=>d[0]+' '+d[1])].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('aria-pressed',String(i===0));b.onclick=()=>focus(i-1);nav.appendChild(b)});const loader=new THREE.GLTFLoader();D.forEach(([n,t,x,z,file],i)=>{let buf;const paths=['https://cdn.jsdelivr.net/gh/dkyuz/ConsultorIA-Retr-@dd8a047e99c270e9e85418ffe89109e740354de6/consultoria-retro-v2/public/models/rooms/','models/rooms/','public/models/rooms/'];(async()=>{for(const p of paths){try{const r=await fetch(p+file);if(r.ok){buf=await r.arrayBuffer();break}}catch(e){}}if(!buf){document.getElementById('s').textContent='Falha ao carregar a sala '+n+' ('+t+').';return}loader.parse(buf,'',g=>{const m=g.scene,box=new THREE.Box3().setFromObject(m),s=box.getSize(new THREE.Vector3()),k=10.6/Math.max(s.x,s.z),c=box.getCenter(new THREE.Vector3());m.scale.multiplyScalar(k);m.position.set(-c.x*k,-box.min.y*k-.3,-c.z*k);const w=new THREE.Group();w.position.set(x,0,z);w.add(m);S.add(w);rooms[i]=w;if(++done===D.length){document.getElementById('s').textContent='7 salas carregadas · arraste para orbitar · botão direito + arraste para mover · roda para zoom · touch com dois dedos para mover e aproximar.';focus(-1)}},()=>{document.getElementById('s').textContent='Erro ao interpretar modelo '+n})})()});el.tabIndex=0;el.setAttribute('aria-label','Escritório 3D. Arraste para orbitar a câmera, use o botão direito para deslocar, roda do mouse para aproximar ou afastar e gestos de dois dedos em telas touch.');R.domElement.addEventListener('contextmenu',e=>e.preventDefault());el.addEventListener('pointerdown',e=>{if(e.button===0){pointerStart={id:e.pointerId,x:e.clientX,y:e.clientY};moved=0}});el.addEventListener('pointermove',e=>{if(pointerStart&&pointerStart.id===e.pointerId)moved=Math.abs(e.clientX-pointerStart.x)+Math.abs(e.clientY-pointerStart.y)});el.addEventListener('pointerup',e=>{const click=pointerStart&&pointerStart.id===e.pointerId&&moved<8&&e.button===0;pointerStart=null;if(!click||sel>=0)return;const r=el.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);const hit=ray.intersectObjects(rooms,true)[0];if(hit){let o=hit.object;while(o&&rooms.indexOf(o)<0)o=o.parent;if(o)focus(rooms.indexOf(o))}});el.addEventListener('pointercancel',()=>{pointerStart=null});addEventListener('resize',draw);
 
 /* Navegação de abas internas: cada área abre dentro do mesmo escritório. */
