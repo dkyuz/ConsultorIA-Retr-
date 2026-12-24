@@ -336,7 +336,7 @@ const TAB_INFO={
  files:{title:"Arquivos",description:"Catálogo de arquivos por empresa, com links para a fonte oficial no Drive.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Arquivos</h3><p>Vamos definir categorias, visualização, busca e regras de acesso. O Drive continua sendo a fonte oficial.</p></div>'},
  history:{title:"Histórico",description:"Registro cronológico de tarefas, decisões, alterações e ações dos agentes.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Histórico</h3><p>Vamos definir filtros, eventos registrados e nível de detalhe.</p></div>'},
  settings:{title:"Configurações",description:"Preferências do escritório, integrações, segurança, empresas e aparência.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Configurações</h3><p>Vamos separar as configurações gerais das configurações específicas de cada empresa.</p></div>'},
- mural:{title:"Mural",description:"Espaço de comunicados e referências importantes por empresa.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Mural</h3><p>Vamos definir publicação, fixação, autoria e separação por empresa.</p></div>'},
+ mural:{title:"Mural",description:"Visão geral das atividades, prioridades e prazos do escritório.",html:'<section class="retro-panel-page"><div class="tasks-head"><div><span class="today-overline">CENTRAL DE COMANDO · V3</span><h2>Mural</h2><p>Panorama operacional do escritório.</p></div><button class="task-primary" onclick="openTab(&quot;tasks&quot;)">☑ Abrir tarefas</button></div><div id="retro-panel-content"></div><div class="today-footnote"><span class="today-dot muted"></span><span>Indicadores calculados a partir das tarefas locais. Sincronização entre dispositivos/agentes não conectada.</span></div></section>'},
  campaigns:{title:"Campanhas",description:"Organização de campanhas e materiais de divulgação.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Campanhas</h3><p>Vamos definir etapas, responsáveis, arquivos e calendário.</p></div>'},
  videos:{title:"Central de vídeos",description:"Catálogo de vídeos, tutoriais e referências.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Central de vídeos</h3><p>Vamos definir organização, origem dos links e visualização.</p></div>'},
  conversations:{title:"Conversas",description:"Central para localizar conversas dos agentes, separadas por empresa e contexto.",html:'<div class="proposal-card"><div class="proposal-label">A definir com você</div><h3>Conversas</h3><p>A integração real com Pachat será definida antes de habilitar envio ou sincronização. Não haverá chat cenográfico.</p></div>'},
@@ -358,7 +358,7 @@ function openTab(id){
  document.getElementById('workspace-title').textContent=info.title;
  document.getElementById('center-title').textContent=info.title;
  document.getElementById('workspace-description').textContent=info.description;
- document.getElementById('workspace-content').innerHTML=info.html;if(id==='tasks')renderTasks();if(id==='panel')renderPanel();
+ document.getElementById('workspace-content').innerHTML=info.html;if(id==='tasks')renderTasks();if(id==='panel'||id==='mural')renderPanel();
  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
 }
 function showOffice(){
