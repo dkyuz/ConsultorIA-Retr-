@@ -184,7 +184,7 @@ button[aria-pressed=true],.active{background:var(--purple)}#layout{display:grid;
   <p id="workspace-description"></p>
   <div id="workspace-content"></div>
 </div>
-<div id="s">Carregando os modelos originais…</div><div id="c"></div><nav id="n" aria-label="Focar sala"></nav>
+<div id="s">Iniciando escritório 3D…</div><div id="c"></div><nav id="n" aria-label="Focar sala"></nav>
 </section>
 <aside id="right" class="panel">
 <h3>Equipe · Pachat</h3>
@@ -206,7 +206,8 @@ button[aria-pressed=true],.active{background:var(--purple)}#layout{display:grid;
 <button data-tab="tasks">＋ Nova tarefa</button><button data-tab="mural">▣ Abrir mural</button><button data-tab="files">▤ Ver arquivos</button><button data-tab="history">◷ Histórico</button><button data-tab="settings">⚙ Config. rápida</button>
 <span class="spacer"></span><button data-tab="notifications">♧ Notificações</button><button data-tab="calendar">▦ Calendário</button>
 </footer>
-</div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script>
+</div><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script>
+document.getElementById("s").textContent="Montando escritório aberto 3D…";
 window.createImageBitmap=undefined;
 const D=[["01","Atendimento",-7,5,""],["02","Direção",0,5,""],["03","Financeiro",7,5,""],["04","Marketing",-7,0,""],["05","Programação",7,0,""],["06","Descanso",-7,-5,""],["07","Fumódromo",0,-5,""]],el=document.getElementById('c'),S=new THREE.Scene(),R=new THREE.WebGLRenderer({antialias:true,alpha:true});R.outputEncoding=THREE.sRGBEncoding;R.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(R.domElement);const cam=new THREE.PerspectiveCamera(30,1,.5,500);S.add(new THREE.HemisphereLight(0xffffff,0x8a7aa8,1.05));const sun=new THREE.DirectionalLight(0xfff0f8,.72);sun.position.set(-4,11,6);S.add(sun);
 const office=new THREE.Group();office.name='SingleOpenPlanOffice';S.add(office);
